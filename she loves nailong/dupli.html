@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>she loves nailong</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background-color: #8b7b7b;
+            padding: 20px;
+        }
+        h1 {
+            color: #ff00ff;
+            font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+        }
+        #lyrics {
+            font-size: 24px;
+            margin: 20px auto;
+            max-width: 600px;
+            line-height: 1.5;
+        }
+        .word {
+            display: inline;
+            opacity: 0.3;
+            transition: opacity 0.5s;
+            font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+        }
+        .highlight {
+            opacity: 1;
+            color: #06eeff;
+            font-weight: bold;
+        }
+        audio {
+            margin-top: 35px;
+        }
+        .images {
+            margin-bottom: 20px;
+        }
+        .images img {
+            max-width: 200px; /* Adjust size as needed */
+            margin: 0 10px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Images moved here from head, with alt attributes added for validity -->
+    <div class="images">
+        <img src="nailong cutesy.jpg" alt="Cutesy image of Nailong">
+        <img src="nailong heart.jpg" alt="Heart-themed image of Nailong">
+    </div>
+    
+    <h1>I LOVE YOU</h1>
+    
+    <!-- Audio element: Replace 'alipin.mp3' with your actual music file URL or path if needed -->
+    <audio id="music" controls>
+        <source src="alipin.mp3" type="audio/mpeg">
+        Your browser does not support the audio element.
+    </audio>
+    
+    <!-- Lyrics container: Edit the lyrics array in the JavaScript below -->
+    <div id="lyrics"></div>
+    
+    <script>
+        // Lyrics array: Each sub-array is [word, startTimeInSeconds, endTimeInSeconds]
+        // Edit this array to match your song's lyrics and timings.
+        // Example: "Twinkle Twinkle Little Star" (timings are approximate for demo)
+        const lyrics = [
+            ["Ako'y", 0.5, 1],
+            ["alipin mo", 1, 2.5],
+            ["kahit", 2.5, 3],
+            ["hindi", 3, 4],
+            ["batid,", 4, 5],
+            ["aaminin", 7, 8],
+            ["ko", 8, 9],
+            ["minsan", 9, 9.5],
+            ["ako'y", 9.5, 10.3],
+            ["manhid, ", 10.3, 11.5],
+            ["Sana", 13, 13.99],
+            ["at", 14, 15],
+            ["iyong", 16, 17],
+            ["naririnig...", 17, 18],
+            ["Sa'yong", 20, 21],
+            ["yakap", 21, 22],
+            ["ako'y", 22, 23],
+            ["nasasabik...", 23, 24],
+            // Add more lines as needed
+        ];
+        
+        const lyricsDiv = document.getElementById('lyrics');
+        const music = document.getElementById('music');
+        
+        // Build the lyrics display
+        lyrics.forEach((item, index) => {
+            const wordSpan = document.createElement('span');
+            wordSpan.className = 'word';
+            wordSpan.textContent = item[0] + ' ';
+            wordSpan.id = `word-${index}`;
+            lyricsDiv.appendChild(wordSpan);
+        });
+        
+        // Animation function
+        function animateLyrics() {
+            const currentTime = music.currentTime;
+            lyrics.forEach((item, index) => {
+                const wordElement = document.getElementById(`word-${index}`);
+                if (currentTime >= item[1] && currentTime < item[2]) {
+                    wordElement.classList.add('highlight');
+                } else {
+                    wordElement.classList.remove('highlight');
+                }
+            });
+        }
+        
+        // Update animation on time update
+        music.addEventListener('timeupdate', animateLyrics);
+    </script>
+</body>
+</html>
